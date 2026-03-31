@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #0d0f1a;
+  --bg-secondary: #111827;
+  --bg-panel: rgba(17, 24, 39, 0.95);
+  --bg-card: #1a2035;
+  --border-color: #1f2b47;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --accent-purple: #7c3aed;
+  --accent-cyan: #06b6d4;
+  --accent-pink: #db2777;
+  --accent-green: #10b981;
+  --accent-orange: #f59e0b;
+  --table-header-bg: #1e293b;
+  --table-row-hover: rgba(124, 58, 237, 0.08);
+  --rel-color: #7c3aed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* CodeMirror theme overrides */
+.cm-editor {
+  height: 100%;
+  background: transparent !important;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace !important;
+}
+.cm-editor.cm-focused {
+  outline: none !important;
+}
+.cm-scroller {
+  overflow: auto;
+  font-family: inherit !important;
+}
+.cm-content {
+  caret-color: var(--accent-cyan) !important;
+}
+.cm-gutters {
+  background: rgba(13, 15, 26, 0.5) !important;
+  border-right: 1px solid var(--border-color) !important;
+  color: var(--text-muted) !important;
+}
+.cm-activeLineGutter,
+.cm-activeLine {
+  background: rgba(124, 58, 237, 0.08) !important;
+}
+.cm-cursor {
+  border-left-color: var(--accent-cyan) !important;
+}
+.cm-selectionBackground {
+  background: rgba(6, 182, 212, 0.2) !important;
+}
+
+/* Canvas dot grid */
+.canvas-bg {
+  background-color: var(--bg-primary);
+  background-image: radial-gradient(circle, #1e293b 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Table card styles */
+.db-table-card {
+  position: absolute;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--border-color);
+  min-width: 200px;
+  cursor: move;
+  user-select: none;
+  transition: box-shadow 0.2s ease;
+}
+.db-table-card:hover {
+  box-shadow: 0 8px 40px rgba(124, 58, 237, 0.25), 0 0 0 1px var(--accent-purple);
+}
+.db-table-card.selected {
+  box-shadow: 0 8px 40px rgba(124, 58, 237, 0.4), 0 0 0 2px var(--accent-purple);
+}
+.db-table-header {
+  background: linear-gradient(135deg, #4c1d95, #1e3a8a);
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.db-table-body {
+  background: var(--bg-card);
+}
+.db-field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-bottom: 1px solid rgba(31, 43, 71, 0.6);
+  font-size: 12.5px;
+  transition: background 0.15s ease;
+}
+.db-field-row:last-child {
+  border-bottom: none;
+}
+.db-field-row:hover {
+  background: var(--table-row-hover);
+}
+.db-field-name {
+  flex: 1;
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+}
+.db-field-type {
+  color: var(--accent-cyan);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+.db-field-badge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.badge-pk {
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.badge-fk {
+  background: rgba(124, 58, 237, 0.2);
+  color: #a78bfa;
+  border: 1px solid rgba(124, 58, 237, 0.3);
+}
+.badge-unique {
+  background: rgba(6, 182, 212, 0.15);
+  color: #67e8f9;
+  border: 1px solid rgba(6, 182, 212, 0.25);
+}
+.badge-nn {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+/* Relationship SVG line */
+svg.relations-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.relation-path {
+  fill: none;
+  stroke: var(--rel-color);
+  stroke-width: 1.8;
+  opacity: 0.75;
+  stroke-dasharray: none;
+}
+.relation-path:hover {
+  opacity: 1;
+  stroke-width: 2.5;
+}
+
+/* Toolbar */
+.toolbar {
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(12px);
+}
+
+/* Editor panel */
+.editor-panel {
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border-color);
+  backdrop-filter: blur(8px);
+}
+
+/* Error indicator */
+.error-line {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border-left: 3px solid #ef4444 !important;
+}
